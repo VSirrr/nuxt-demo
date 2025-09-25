@@ -11,6 +11,7 @@
       {{ randomEntry(["a", "b", "c"]) }}
     </div>
     <div v-once :class="classObject">{{ formatNumber(12333) }} star</div>
+    <div v-if="address" class="text-lg text-blue-500">{{ address }}</div>
   </div>
 </template>
 
@@ -27,12 +28,15 @@ const classObject = reactive({
   "!text-blue-400": true,
   "text-xl": true,
 });
-
+const address = ref<string>("");
 onMounted(async () => {
-  const res = await $fetch(
+  const data: { address: string } = await $fetch(
     "https://newsapi.yiche.com/citybase/locate?format=json"
   );
-  console.log(res);
+  if (data) {
+    address.value = data.address;
+  }
+  console.log(address.value);
 });
 
 const { foo, bar } = useAppConfig();
