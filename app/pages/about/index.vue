@@ -1,0 +1,18 @@
+<template>
+  <section>
+    <p>This page will be displayed at the /about route.</p>
+    <NuxtLink class="text-blue-500" to="/posts/1">Posts</NuxtLink>
+  </section>
+</template>
+
+<script setup lang="ts">
+useHead({
+  title: "About Page",
+  meta: [{ name: "description", content: "this is About Page site." }],
+});
+definePageMeta({
+  middleware: "auth",
+});
+const address = await useFetch("/api/address");
+console.log(address.data.value);
+</script>
