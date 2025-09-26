@@ -12,6 +12,8 @@
     </div>
     <div v-once :class="classObject">{{ formatNumber(12333) }} star</div>
     <div v-if="address" class="text-lg text-blue-500">{{ address }}</div>
+    <div class="text-lg text-red-500">{{ count }}</div>
+    <button @click="Increment">Increment</button>
   </div>
 </template>
 
@@ -28,13 +30,18 @@ const classObject = reactive({
   "!text-blue-400": true,
   "text-xl": true,
 });
+const addressCache = useAddress();
 const address = ref<string>("");
 onMounted(async () => {
+  if (addressCache.value) {
+    address.value = addressCache.value;
+    return;
+  }
   const data: { address: string } = await $fetch(
     "https://newsapi.yiche.com/citybase/locate?format=json"
   );
   if (data) {
-    address.value = data.address;
+    addressCache.value = address.value = data.address;
   }
   console.log(address.value);
 });
@@ -42,6 +49,11 @@ onMounted(async () => {
 const { foo, bar } = useAppConfig();
 console.log(foo);
 console.log(bar);
+
+const count = useCounter();
+const Increment = () => {
+  count.value++;
+};
 </script>
 
 <style lang="scss" scoped>
